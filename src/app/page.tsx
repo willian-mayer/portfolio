@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { portfolio } from "@/data/portfolio";
-import TikTokCard from "@/components/TikTokCard";
+import VideoCard from "@/components/VideoCard";
 import Reveal from "@/components/Reveal";
 
 export default function Home() {
-  const { name, role, photo, bio, tiktok, testimonials, contact } = portfolio;
+  const { name, role, photo, bio, work, testimonials, contact } = portfolio;
   const links = contact.links.filter((l) => l.url);
 
   return (
@@ -37,8 +37,15 @@ export default function Home() {
         <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-gradient-to-r from-red-600/20 via-fuchsia-500/20 to-cyan-400/20 blur-3xl" />
         <Reveal>
           <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-20 md:flex-row md:py-28">
-            <div className="relative h-48 w-48 shrink-0 overflow-hidden rounded-full ring-4 ring-white/10 md:h-64 md:w-64">
-              <Image src={photo} alt={`Photo of ${name}`} fill priority sizes="256px" className="object-cover" />
+          <div className="relative aspect-[3/4] w-56 shrink-0 overflow-hidden rounded-3xl shadow-2xl shadow-fuchsia-900/30 ring-1 ring-white/15 md:w-72">
+              <Image
+                src={photo}
+                alt={`Photo of ${name}`}
+                fill
+                priority
+                sizes="(min-width: 768px) 288px, 224px"
+                className="object-cover object-top"
+              />
             </div>
             <div className="text-center md:text-left">
               <p className="text-sm font-medium uppercase tracking-[0.2em] text-fuchsia-400">{role}</p>
@@ -69,9 +76,9 @@ export default function Home() {
           <SectionTitle eyebrow="TikTok" title="My Work" dot="bg-cyan-400" />
         </Reveal>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-          {tiktok.slice(0, 10).map((url, i) => (
+          {work.slice(0, 10).map((item, i) => (
             <Reveal key={i} delay={(i % 5) * 100}>
-              <TikTokCard url={url} index={i} />
+              <VideoCard item={item} index={i} />
             </Reveal>
           ))}
         </div>
