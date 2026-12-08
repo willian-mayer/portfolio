@@ -1,5 +1,5 @@
 import { getTikTokId } from "@/lib/video";
-import { EmptySlot } from "./YouTubeCard";
+import EmptySlot from "./EmptySlot";
 
 /** Embeds a TikTok video with TikTok's official embed player. */
 export default function TikTokCard({ url, index }: { url: string; index: number }) {

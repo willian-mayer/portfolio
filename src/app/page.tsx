@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { portfolio } from "@/data/portfolio";
-import YouTubeCard from "@/components/YouTubeCard";
 import TikTokCard from "@/components/TikTokCard";
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
-  const { name, role, photo, bio, youtube, tiktok, testimonials, contact } = portfolio;
+  const { name, role, photo, bio, tiktok, testimonials, contact } = portfolio;
   const links = contact.links.filter((l) => l.url);
 
   return (
@@ -16,9 +16,12 @@ export default function Home() {
             {name}
           </a>
           <div className="flex items-center gap-6 text-sm text-neutral-400">
-            <a href="#youtube" className="hover:text-white">YouTube</a>
-            <a href="#tiktok" className="hover:text-white">TikTok</a>
-            <a href="#testimonials" className="hidden hover:text-white sm:inline">Testimonials</a>
+            <a href="#work" className="hover:text-white">
+              My Work
+            </a>
+            <a href="#testimonials" className="hidden hover:text-white sm:inline">
+              Testimonials
+            </a>
             <a
               href="#contact"
               className="rounded-full bg-white px-4 py-1.5 font-medium text-neutral-950 hover:bg-neutral-200"
@@ -32,105 +35,111 @@ export default function Home() {
       {/* Hero: photo + short description */}
       <section id="top" className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-gradient-to-r from-red-600/20 via-fuchsia-500/20 to-cyan-400/20 blur-3xl" />
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-20 md:flex-row md:py-28">
-          <div className="relative h-48 w-48 shrink-0 overflow-hidden rounded-full ring-4 ring-white/10 md:h-64 md:w-64">
-            <Image src={photo} alt={`Photo of ${name}`} fill priority sizes="256px" className="object-cover" />
-          </div>
-          <div className="text-center md:text-left">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-fuchsia-400">{role}</p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-6xl">
-              Hi, I&apos;m {name}
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-300">{bio}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-              <a href="#youtube" className="rounded-full bg-white px-6 py-3 font-medium text-neutral-950 hover:bg-neutral-200">
-                Watch my work
-              </a>
-              <a href="#contact" className="rounded-full border border-white/20 px-6 py-3 font-medium hover:bg-white/5">
-                About me
-              </a>
+        <Reveal>
+          <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-20 md:flex-row md:py-28">
+            <div className="relative h-48 w-48 shrink-0 overflow-hidden rounded-full ring-4 ring-white/10 md:h-64 md:w-64">
+              <Image src={photo} alt={`Photo of ${name}`} fill priority sizes="256px" className="object-cover" />
+            </div>
+            <div className="text-center md:text-left">
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-fuchsia-400">{role}</p>
+              <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-6xl">Hi, I&apos;m {name}</h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-300">{bio}</p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+                <a
+                  href="#work"
+                  className="rounded-full bg-white px-6 py-3 font-medium text-neutral-950 hover:bg-neutral-200"
+                >
+                  Watch my work
+                </a>
+                <a
+                  href="#contact"
+                  className="rounded-full border border-white/20 px-6 py-3 font-medium hover:bg-white/5"
+                >
+                  About me
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      {/* YouTube */}
-      <section id="youtube" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
-        <SectionTitle eyebrow="Long-form" title="YouTube" dot="bg-red-500" />
-        <div className="grid gap-6 sm:grid-cols-2">
-          {youtube.slice(0, 8).map((url, i) => (
-            <YouTubeCard key={i} url={url} index={i} />
-          ))}
-        </div>
-      </section>
-
-      {/* TikTok */}
-      <section id="tiktok" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
-        <SectionTitle eyebrow="Short-form" title="TikTok" dot="bg-cyan-400" />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {tiktok.slice(0, 8).map((url, i) => (
-            <TikTokCard key={i} url={url} index={i} />
+      {/* My Work (TikTok) */}
+      <section id="work" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
+        <Reveal>
+          <SectionTitle eyebrow="TikTok" title="My Work" dot="bg-cyan-400" />
+        </Reveal>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+          {tiktok.slice(0, 10).map((url, i) => (
+            <Reveal key={i} delay={(i % 5) * 100}>
+              <TikTokCard url={url} index={i} />
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Testimonials */}
       <section id="testimonials" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
-        <SectionTitle eyebrow="Kind words" title="Testimonials" dot="bg-fuchsia-500" />
+        <Reveal>
+          <SectionTitle eyebrow="Kind words" title="Testimonials" dot="bg-fuchsia-500" />
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-2">
           {testimonials.slice(0, 4).map((t, i) => (
-            <figure key={i} className="flex flex-col justify-between rounded-2xl bg-white/[0.03] p-8 ring-1 ring-white/10">
-              <svg viewBox="0 0 24 24" className="h-8 w-8 fill-fuchsia-400/70" aria-hidden>
-                <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
-              </svg>
-              <blockquote className="mt-4 text-lg leading-relaxed text-neutral-200">&ldquo;{t.message}&rdquo;</blockquote>
-              <figcaption className="mt-6 flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-600 to-cyan-500 font-semibold">
-                  {t.author.charAt(0)}
-                </span>
-                <span>
-                  <span className="block font-semibold">{t.author}</span>
-                  {t.role && <span className="block text-sm text-neutral-400">{t.role}</span>}
-                </span>
-              </figcaption>
-            </figure>
+            <Reveal key={i} delay={(i % 2) * 120}>
+              <figure className="h-full flex flex-col justify-between rounded-2xl bg-white/[0.03] p-8 ring-1 ring-white/10">
+                <svg viewBox="0 0 24 24" className="h-8 w-8 fill-fuchsia-400/70" aria-hidden>
+                  <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+                </svg>
+                <blockquote className="mt-4 text-lg leading-relaxed text-neutral-200">
+                  &ldquo;{t.message}&rdquo;
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-600 to-cyan-500 font-semibold">
+                    {t.author.charAt(0)}
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{t.author}</span>
+                    {t.role && <span className="block text-sm text-neutral-400">{t.role}</span>}
+                  </span>
+                </figcaption>
+              </figure>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Call to action */}
       <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-fuchsia-600/30 via-neutral-900 to-cyan-500/20 px-8 py-16 text-center ring-1 ring-white/10 md:px-16">
-          <h2 className="text-3xl font-bold tracking-tight md:text-5xl">{contact.title}</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-300">{contact.text}</p>
-          <a
-            href={`mailto:${contact.email}`}
-            className="mt-8 inline-block rounded-full bg-white px-8 py-4 text-lg font-semibold text-neutral-950 transition hover:scale-105 hover:bg-neutral-200"
-          >
-            {contact.buttonLabel}
-          </a>
-          <p className="mt-4 text-sm text-neutral-400">{contact.email}</p>
-          {links.length > 0 && (
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-white/15 px-5 py-2 text-sm text-neutral-200 hover:bg-white/10"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-fuchsia-600/30 via-neutral-900 to-cyan-500/20 px-8 py-16 text-center ring-1 ring-white/10 md:px-16">
+            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">{contact.title}</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-300">{contact.text}</p>
+            <a
+              href={`mailto:${contact.email}`}
+              className="mt-8 inline-block rounded-full bg-white px-8 py-4 text-lg font-semibold text-neutral-950 transition hover:scale-105 hover:bg-neutral-200"
+            >
+              {contact.buttonLabel}
+            </a>
+            <p className="mt-4 text-sm text-neutral-400">{contact.email}</p>
+            {links.length > 0 && (
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                {links.map((l) => (
+                  <a
+                    key={l.label}
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/15 px-5 py-2 text-sm text-neutral-200 hover:bg-white/10"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </Reveal>
       </section>
 
-      <footer className="border-t border-white/5 py-8 text-center text-sm text-neutral-500">
-        © {name}
-      </footer>
+      <footer className="border-t border-white/5 py-8 text-center text-sm text-neutral-500">© {name}</footer>
     </main>
   );
 }
