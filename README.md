@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio (Next.js 16)
 
-## Getting Started
+Portfolio sencillo con foto, breve descripción, 8 videos de YouTube, 8 de TikTok y una invitación final para contactarte.
 
-First, run the development server:
+## Cómo usarlo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Abre http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Personalizar (todo en un solo archivo)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edita **`src/data/portfolio.ts`**:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `name`, `role`, `bio`: tu nombre, a qué te dedicas y tu breve descripción.
+- `photo`: pon tu foto en la carpeta `public/` (ej. `public/profile.jpg`) y escribe `photo: "/profile.jpg"`.
+- `youtube`: 8 links (sirven `youtube.com/watch?v=...`, `youtu.be/...` y `youtube.com/shorts/...`).
+- `tiktok`: 8 links del tipo `https://www.tiktok.com/@usuario/video/1234567890123456789`.
+- `testimonials`: 4 testimonios con `message` (mensaje), `author` (autor) y `role` (opcional, ej. "YouTuber").
+- `contact`: título, texto, email del botón y tus redes (deja `url: ""` para ocultar una).
 
-## Learn More
+Si un espacio de video queda vacío (`""`), se muestra un recuadro indicando que falta el link.
 
-To learn more about Next.js, take a look at the following resources:
+## Publicarlo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La forma más fácil es subir el proyecto a GitHub e importarlo en https://vercel.com (gratis). 
